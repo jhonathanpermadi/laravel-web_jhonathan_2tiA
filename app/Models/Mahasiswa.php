@@ -9,7 +9,7 @@ class Mahasiswa extends Model
 {
     use HasFactory;
 
-    protected $table = 'biodata_tabel_nim';
+    protected $table = 'mahasiswa';
 
     protected $fillable = [
         'nim',

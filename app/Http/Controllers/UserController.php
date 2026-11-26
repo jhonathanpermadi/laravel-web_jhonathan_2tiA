@@ -17,22 +17,23 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('admin.user.create');
+        $roles = ['Super Admin', 'Pelanggan', 'Mitra'];
+
+        return view('admin.user.create', compact('roles'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8|confirmed',
+            'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|in:Super Admin,Pelanggan,Mitra',
         ]);
 
-        $data['name'] = $request->name;
-        $data['email'] = $request->email;
-        $data['password'] = Hash::make($request->password);
+        $validated['password'] = Hash::make($validated['password']);
 
-        User::create($data);
+        User::create($validated);
 
         return redirect()->route('user.index')
             ->with('success', 'Penambahan Data Berhasil!');
@@ -40,26 +41,32 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        $data['user'] = User::findOrFail($id);
+        $user = User::findOrFail($id);
 
-        return view('admin.user.edit', $data);
+        $roles = ['Super Admin', 'Pelanggan', 'Mitra'];
+
+        return view('admin.user.edit', compact('user', 'roles'));
     }
 
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
 
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email,' . $id,
-            'password' => 'nullable|min:8|confirmed',
+            'password' => 'nullable|string|min:8',
+            'role' => 'required|in:Super Admin,Pelanggan,Mitra',
         ]);
 
-        $data['name'] = $request->name;
-        $data['email'] = $request->email;
+        $data = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'role' => $validated['role'],
+        ];
 
         if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+            $data['password'] = Hash::make($validated['password']);
         }
 
         $user->update($data);
@@ -71,6 +78,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+
         $user->delete();
 
         return redirect()->route('user.index')

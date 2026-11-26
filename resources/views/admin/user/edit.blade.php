@@ -1,9 +1,9 @@
-```php
+
 @extends('layouts.admin.app')
 
 @section('content')
 
-    {{-- start main content --}}
+    {{-- Start Main Content --}}
 
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
@@ -21,7 +21,9 @@
                 <li class="breadcrumb-item">
                     <a href="{{ route('user.index') }}">User</a>
                 </li>
-                <li class="breadcrumb-item active">Edit User</li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Edit User
+                </li>
             </ol>
         </nav>
 
@@ -40,18 +42,22 @@
     </div>
 
     <div class="row">
+
+        {{-- Pesan Success --}}
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
+        {{-- Pesan Error --}}
         @if (session('error'))
             <div class="alert alert-danger">
                 {{ session('error') }}
             </div>
         @endif
 
+        {{-- Validasi Error --}}
         @if ($errors->any())
             <div class="alert alert-danger">
                 <ul class="mb-0">
@@ -61,6 +67,7 @@
                 </ul>
             </div>
         @endif
+
         <div class="col-12 mb-4">
             <div class="card border-0 shadow components-section">
                 <div class="card-body">
@@ -71,46 +78,83 @@
 
                         <div class="row mb-4">
 
+                            {{-- Kolom Name --}}
                             <div class="col-lg-4 col-sm-6">
-
-                                <!-- Name -->
                                 <div class="mb-3">
                                     <label for="name" class="form-label">Name</label>
-                                    <input type="text" id="name" class="form-control" name="name"
-                                        value="{{ $user->name }}" required>
+                                    <input type="text" id="name" class="form-control"
+                                        name="name"
+                                        value="{{ old('name', $user->name) }}" required>
                                 </div>
-
                             </div>
 
+                            {{-- Kolom Email --}}
                             <div class="col-lg-4 col-sm-6">
-
-                                <!-- Email -->
                                 <div class="mb-3">
                                     <label for="email" class="form-label">Email</label>
-                                    <input type="email" id="email" class="form-control" name="email"
-                                        value="{{ $user->email }}" required>
+                                    <input type="email" id="email" class="form-control"
+                                        name="email"
+                                        value="{{ old('email', $user->email) }}" required>
                                 </div>
-
                             </div>
 
+                            {{-- Kolom Password dan Role --}}
                             <div class="col-lg-4 col-sm-12">
 
-                                <!-- Password -->
+                                {{-- Password --}}
                                 <div class="mb-3">
                                     <label for="password" class="form-label">Password</label>
-                                    <input type="password" id="password" class="form-control" name="password"
+                                    <input type="password" id="password" class="form-control"
+                                        name="password"
                                         placeholder="Kosongkan jika tidak ingin mengganti password">
                                 </div>
 
-                                <!-- Buttons -->
-                                <div>
-                                    <button type="submit" class="btn btn-primary">Simpan</button>
-                                    <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
+                                {{-- Role --}}
+                                <div class="mb-3">
+                                    <label for="role" class="form-label">Role</label>
+
+                                    <select name="role" id="role" class="form-select" required>
+
+                                        <option value="Super Admin"
+                                            @selected(old('role', $user->role) == 'Super Admin')>
+                                            Super Admin
+                                        </option>
+
+                                        <option value="Pelanggan"
+                                            @selected(old('role', $user->role) == 'Pelanggan')>
+                                            Pelanggan
+                                        </option>
+
+                                        <option value="Mitra"
+                                            @selected(old('role', $user->role) == 'Mitra')>
+                                            Mitra
+                                        </option>
+
+                                    </select>
+
+                                    @error('role')
+                                        <div class="text-danger mt-1">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
 
                             </div>
 
                         </div>
+
+                        {{-- Buttons --}}
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                Simpan
+                            </button>
+
+                            <a href="{{ route('user.index') }}"
+                                class="btn btn-outline-secondary ms-2">
+                                Batal
+                            </a>
+                        </div>
+
                     </form>
 
                 </div>
@@ -118,7 +162,6 @@
         </div>
     </div>
 
-    {{-- end main content --}}
+    {{-- End Main Content --}}
 
 @endsection
-```

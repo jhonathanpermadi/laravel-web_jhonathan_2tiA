@@ -1,7 +1,8 @@
+
 @extends('layouts.admin.app')
 
 @section('content')
-    {{-- start main content --}}
+    {{-- Start Main Content --}}
 
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
@@ -16,7 +17,9 @@
                         </svg>
                     </a>
                 </li>
-                <li class="breadcrumb-item"><a href="#">User</a></li>
+                <li class="breadcrumb-item">
+                    <a href="#">User</a>
+                </li>
             </ol>
         </nav>
 
@@ -35,6 +38,7 @@
         </div>
     </div>
 
+    {{-- Pesan Success --}}
     @if (session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
@@ -46,11 +50,14 @@
             <div class="card border-0 shadow mb-4">
                 <div class="card-body">
                     <div class="table-responsive">
+
                         <table id="table-user" class="table table-centered table-nowrap mb-0 rounded">
+
                             <thead class="thead-light">
                                 <tr>
                                     <th class="border-0">Name</th>
                                     <th class="border-0">Email</th>
+                                    <th class="border-0">Role</th>
                                     <th class="border-0">Password</th>
                                     <th class="border-0 rounded-end">Action</th>
                                 </tr>
@@ -60,16 +67,29 @@
                                 @foreach ($user as $item)
                                     <tr>
                                         <td>{{ $item->name }}</td>
-                                        <td>{{ $item->email }}</td>
-                                        <td>{{ $item->password }}</td>
 
+                                        <td>{{ $item->email }}</td>
+
+                                        {{-- Role --}}
                                         <td>
-                                            <a href="{{ route('user.edit', $item->id) }}" class="btn btn-sm btn-primary">
+                                            {{ $item->role ?? '-' }}
+                                        </td>
+
+                                        {{-- Password tidak menampilkan hash database --}}
+                                        <td>********</td>
+
+                                        {{-- Action --}}
+                                        <td>
+                                            <a href="{{ route('user.edit', $item->id) }}"
+                                                class="btn btn-sm btn-primary">
                                                 Edit
                                             </a>
 
-                                            <form action="{{ route('user.destroy', $item->id) }}" method="POST"
-                                                style="display:inline">
+                                            <form action="{{ route('user.destroy', $item->id) }}"
+                                                method="POST"
+                                                style="display:inline"
+                                                onsubmit="return confirm('Apakah kamu yakin ingin menghapus user ini?')">
+
                                                 @csrf
                                                 @method('DELETE')
 
@@ -81,12 +101,14 @@
                                     </tr>
                                 @endforeach
                             </tbody>
+
                         </table>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- end main content --}}
+    {{-- End Main Content --}}
 @endsection

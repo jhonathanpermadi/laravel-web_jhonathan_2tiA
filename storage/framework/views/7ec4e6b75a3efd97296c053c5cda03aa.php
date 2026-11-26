@@ -14,7 +14,9 @@
                         </svg>
                     </a>
                 </li>
-                <li class="breadcrumb-item"><a href="#">User</a></li>
+                <li class="breadcrumb-item">
+                    <a href="#">User</a>
+                </li>
             </ol>
         </nav>
 
@@ -33,6 +35,7 @@
         </div>
     </div>
 
+    
     <?php if(session('success')): ?>
         <div class="alert alert-success">
             <?php echo e(session('success')); ?>
@@ -45,11 +48,14 @@
             <div class="card border-0 shadow mb-4">
                 <div class="card-body">
                     <div class="table-responsive">
+
                         <table id="table-user" class="table table-centered table-nowrap mb-0 rounded">
+
                             <thead class="thead-light">
                                 <tr>
                                     <th class="border-0">Name</th>
                                     <th class="border-0">Email</th>
+                                    <th class="border-0">Role</th>
                                     <th class="border-0">Password</th>
                                     <th class="border-0 rounded-end">Action</th>
                                 </tr>
@@ -59,16 +65,30 @@
                                 <?php $__currentLoopData = $user; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <tr>
                                         <td><?php echo e($item->name); ?></td>
-                                        <td><?php echo e($item->email); ?></td>
-                                        <td><?php echo e($item->password); ?></td>
 
+                                        <td><?php echo e($item->email); ?></td>
+
+                                        
                                         <td>
-                                            <a href="<?php echo e(route('user.edit', $item->id)); ?>" class="btn btn-sm btn-primary">
+                                            <?php echo e($item->role ?? '-'); ?>
+
+                                        </td>
+
+                                        
+                                        <td>********</td>
+
+                                        
+                                        <td>
+                                            <a href="<?php echo e(route('user.edit', $item->id)); ?>"
+                                                class="btn btn-sm btn-primary">
                                                 Edit
                                             </a>
 
-                                            <form action="<?php echo e(route('user.destroy', $item->id)); ?>" method="POST"
-                                                style="display:inline">
+                                            <form action="<?php echo e(route('user.destroy', $item->id)); ?>"
+                                                method="POST"
+                                                style="display:inline"
+                                                onsubmit="return confirm('Apakah kamu yakin ingin menghapus user ini?')">
+
                                                 <?php echo csrf_field(); ?>
                                                 <?php echo method_field('DELETE'); ?>
 
@@ -80,7 +100,9 @@
                                     </tr>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </tbody>
+
                         </table>
+
                     </div>
                 </div>
             </div>
